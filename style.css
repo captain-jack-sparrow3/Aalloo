@@ -1,0 +1,352 @@
+:root {
+    --primary: #ff6b6b;
+    --secondary: #4ecdc4;
+    --dark: #2f3542;
+    --light: #f1f2f6;
+    --font-heading: 'Pacifico', cursive;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    /* The first part adds a dark tint so text is readable */
+    /* The second part loads your image */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./bg.jpg');
+    
+    /* This makes the image cover the whole screen and stay fixed */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    color: var(--light);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Page Transitions */
+.page {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    visibility: hidden; /* Better than display:none for animations */
+    transition: opacity 0.6s ease;
+    z-index: 1;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    position: relative; /* Brings it back into the layout flow */
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important; /* Force hide */
+}
+
+/* Typography */
+h1, h2 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+
+/* Buttons */
+button {
+    cursor: pointer;
+    font-family: var(--font-body);
+    border: none;
+    border-radius: 50px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary {
+    padding: 15px 40px;
+    background: var(--primary);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-nav {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+}
+
+/* Gallery (Polaroids) */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.polaroid {
+    background: white;
+    color: black;
+    padding: 10px 10px 30px 10px;
+    width: 150px;
+    transform: rotate(-3deg);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #eee;
+}
+
+/* Quiz Styles */
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.btn-quiz {
+    padding: 15px;
+    background: var(--light);
+    color: var(--dark);
+    font-weight: bold;
+}
+
+.correct { background: #2ecc71 !important; color: white; }
+.wrong { background: #e74c3c !important; color: white; }
+
+/* Letter */
+.letter-container {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: left;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.signature {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-align: right;
+    margin-top: 20px;
+}
+
+/* Wish Section Styles */
+.wish-section {
+    margin-top: 20px;
+}
+
+textarea {
+    width: 80%;
+    height: 80px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid var(--secondary);
+    background: rgba(255, 255, 255, 0.9);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--dark);
+    margin-bottom: 15px;
+    resize: none; /* Stops them from stretching the box */
+}
+
+textarea:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s ease-in-out;
+    background-color: #e74c3c !important;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ffdde1;
+    width: 80%;
+    margin-top: 5px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Center the main container */
+.app-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Ensure each page takes up the right space */
+.page {
+    width: 100%;
+    max-width: 500px; /* Keeps it readable on large screens */
+    margin: 0 auto;
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    align-items: center;
+}
+
+.page.active {
+    display: flex; /* Shows as a column when active */
+}
+
+/* Fix for the Quiz Steps */
+.quiz-step {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column; /* Stack buttons on mobile */
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.btn-quiz {
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #f8f9fa;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: transform 0.2s;
+}
+
+.btn-quiz:active {
+    transform: scale(0.95);
+}
+
+/* Make sure the Feedback text doesn't move other elements */
+#quiz-feedback {
+    height: 30px;
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.wish-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 400px; /* Keeps it centered and neat */
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+#wish-input {
+    resize: none; /* Prevents the user from messing up the layout */
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* NEW: The Clear Frame Style for the Final Photo */
+.clear-frame {
+    background: white; /* Clean, crisp background */
+    padding: 10px; /* Minimal padding */
+    border-radius: 12px; /* Smooth corners */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Soft, natural shadow */
+    width: 90%; /* Responsive width */
+    max-width: 400px; /* Prevents it from getting too big */
+    margin: 25px auto; /* Centered with top/bottom spacing */
+    transition: transform 0.3s ease;
+    border: 1px solid #ffdde1; /* Very subtle pink border */
+    text-align: center;
+}
+
+/* Ensure the image inside stays crisp */
+.clear-frame img {
+    width: 100%; /* Spans the full width of the frame */
+    height: auto; /* Maintains aspect ratio */
+    border-radius: 8px; /* Slightly smoother corners than the frame */
+    display: block;
+    margin-bottom: 10px; /* Spacing between image and caption */
+}
+
+/* The caption text below the clear image */
+.clear-frame h2 {
+    font-family: 'Pacifico', cursive; /* Using the special font you chose */
+    color: #ff6b6b; /* Matching the color scheme */
+    font-size: 1.5rem;
+    margin: 5px 0 0 0;
+    font-weight: normal;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 350px; /* Perfect for 9:16 vertical video */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#final-video {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    aspect-ratio: 9 / 16; /* Forces the vertical ratio */
+    object-fit: cover;
+    background: #000;
+}
+
+.video-controls {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+}

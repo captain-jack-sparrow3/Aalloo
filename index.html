@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      emailjs.init("sFQPmFzr-AE_CJRSH"); 
+   })();
+</script>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="./jaan ban gaye.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="app-container">
+        
+        <section id="page-home" class="page active">
+    <div class="content">
+        <h1>Aaaloooo </h1>
+        <p>This is Just to remind you that How special you are to me </p>
+        <button class="btn-primary" onclick="navigateTo('page-login'); playMusic()">Let's Check my Heart</button>
+    </div>
+</section>
+
+<section id="page-login" class="page hidden">
+    <div class="letter-container">
+        <h2>Identity Check 🔒</h2>
+        <p>Wait! Prove it's really you first.</p>
+        
+        <div class="login-form" style="text-align: center; margin-top: 20px;">
+            <div style="margin-bottom: 15px;">
+                <label style="display: block; font-weight: 600;">What is my Name?</label>
+                <input type="text" id="login-q1" placeholder="Answer here..." 
+                       style="padding: 10px; border-radius: 8px; border: 2px solid #ffdde1; width: 80%;">
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600;">What do I call you?</label>
+                <input type="text" id="login-q2" placeholder="Answer here..." 
+                       style="padding: 10px; border-radius: 8px; border: 2px solid #ffdde1; width: 80%;">
+            </div>
+            
+            <button class="btn-primary" onclick="validateLogin()">Unlock Heart ❤️</button>
+            <p id="login-error" style="color: #e74c3c; margin-top: 10px; font-weight: bold;"></p>
+        </div>
+    </div>
+</section>
+
+        <section id="page-memories" class="page hidden">
+            <h2>Memory Lane 📸</h2>
+            <div class="gallery">
+                <div class="polaroid">
+                    <img src="./image1.jpg" alt="Memory 1">
+                    <h2>The Real Cuteness No one have seen </h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image2.jpg" alt="Memory 2">
+                    <h2>The playfulness that melts me </h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image3.jpg" alt="Memory 3">
+                    <h2>The shine in the eyes that fades the sun</h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image4.jpg" alt="Memory 3">
+                    <h2>The Simplicity I Always Admire</h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image5.jpg" alt="Memory 3">
+                    <h2>A soul-stirring kind of grace.</h2>
+                </div>
+                <div class="polaroid">
+                    <img src="./image6.jpg" alt="Memory 3">
+                    <h2>Our Bond Strength </h2>
+                </div>
+            </div>
+            <button class="btn-nav" onclick="navigateTo('page-quiz')">Next: The Quiz ➡</button>
+        </section>
+
+       <section id="page-quiz" class="page hidden">
+    <h2>Quick Quiz! 🤓</h2>
+
+    <div class="quiz-step active-step" id="step-1">
+        <p>What does 'unlimited 5G' mean to us?</p>
+        <div class="quiz-options">
+            <button class="btn-quiz" onclick="checkStep(1, false, this)">Faster Google searches for physics.</button>
+            <button class="btn-quiz" onclick="checkStep(1, true, this)">More ways for me to annoy you 24/7.</button>
+            <button class="btn-quiz" onclick="checkStep(1, false, this)">Just a technical term.</button>
+        </div>
+        <button class="btn-nav hidden" id="next-1" onclick="nextStep(2)">Next Question ➡</button>
+    </div>
+
+    <div class="quiz-step" id="step-2" style="display:none;">
+        <p>What is your most dangerous weapon?</p>
+        <div class="quiz-options">
+            <button class="btn-quiz" onclick="checkStep(2, true, this)">Your sharp brain that is not ready to beleive me .</button>
+            <button class="btn-quiz" onclick="checkStep(2, true , this)">That 'innocent' look when you want something.</button>
+            <button class="btn-quiz" onclick="checkStep(2, true , this)">Your ability to convince me for anything. </button>
+        </div>
+        <button class="btn-nav hidden" id="next-2" onclick="nextStep(3)">Next Question ➡</button>
+    </div>
+
+    <div class="quiz-step" id="step-3" style="display:none;">
+        <p>Who is the real boss here? 👑</p>
+        <div class="quiz-options">
+            <button class="btn-quiz" onclick="checkStep(3, false, this)">Me (Adrak)</button>
+            <button class="btn-quiz" onclick="checkStep(3, true, this)">You (Aaloo)</button>
+            <button class="btn-quiz" onclick="checkStep(3, false, this)">The 5G Internet</button>
+        </div>
+
+        <button class="btn-nav hidden" id="after-quiz-btn" onclick="navigateTo('page-letter')">Read My Letter ➡</button>
+    </div>
+
+    <div id="quiz-feedback"></div>
+</section>
+        <section id="page-letter" class="page hidden">
+    <div class="letter-container">
+        <h2>My Dear Aaaloooo 🤗🤗 ,</h2>
+        <p>
+            I am so glad to have your existence in my life 🥰🥰🥰😍🤗🤗
+            <br><br>
+            I was thinking about you today and realized that my favorite version of 'beautiful' isn’t someone all dressed up—it’s just you, being yourself, in your most natural element. There’s a quiet kind of grace in the way you exist that completely melts me. I admire you more than I have the words to explain.
+        </p>
+        <p class="signature">~ Your Adrak 🫚</p>
+    </div>
+
+    <button class="btn-primary" onclick="navigateTo('page-wish')">Go and write a Message 👉🏼👈🏼</button>
+    <br>
+    <button class="btn-small" onclick="navigateTo('page-home')">Start Over</button>
+</section>
+
+<section id="page-wish" class="page hidden">
+    <div class="wish-section">
+        <h3>Write Your Unsaid Thoughts... </h3>
+        <p>Close your eyes, think of something wonderful, and type it below...</p>
+        
+        <textarea id="wish-input" placeholder="Type your birthday wish here..." 
+                  style="width: 90%; height: 100px; padding: 15px; border-radius: 12px; border: 2px solid #ffdde1; font-family: 'Poppins', sans-serif; margin-bottom: 20px;">
+        </textarea>
+        
+        <br>
+        <button class="btn-primary" onclick="sendWish()">Keep it Secret </button>
+    </div>
+    
+    <br><br>
+    <button class="btn-small hidden" id="back-to-start-btn" onclick="navigateTo('page-home')">Go Back to Start</button>
+</section>
+
+<section id="page-success" class="page hidden">
+    <div class="content">
+        <h2>Wish Captured in the Stars! 🌠</h2>
+        
+        <div class="clear-frame" style="transform: rotate(0deg); margin: 20px auto;">
+            <img src="./image7.jpg" alt="Our Special Moment">
+            <h2>These eyes always make me feel like I got everything I needed , You are the best Aaloo! ❤️</h2>
+        </div>
+
+        
+       <audio id="success-music" preload="auto">
+    <source src="./chann sitare.mp3" type="audio/mpeg">
+</audio>
+
+        <br>
+       <button class="btn-primary" onclick="playFinalVideo()">Watch Our Video 🎥</button>
+    </div>
+</section>
+
+<section id="page-video" class="page hidden">
+    <div class="video-container">
+        <video id="final-video" playsinline>
+            <source src="./video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="video-controls">
+            <button class="btn-primary" onclick="location.reload()">Start Over ✨</button>
+        </div>
+    </div>
+</section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
