@@ -92,7 +92,7 @@ function sendWish() {
         return;
     }
 
-    btn.innerText = "Sending your wish... 🚀";
+    btn.innerText = "Just Wait a Second...  🚀";
     btn.disabled = true;
 
     const templateParams = {
